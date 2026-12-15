@@ -27,3 +27,7 @@ _Exemple pour `"chat"` :_ `{"  c", " ch", "cha", "hat", "at "}`
 Pour comparer une saisie utilisateur $A$ et un nom en base $B$, PostgreSQL calcule la similarité via l'**indice de Jaccard** :
 
 $$\text{similarity}(A, B) = \frac{\vert{}T(A) \cap T(B)\vert{}}{\vert{}T(A) \cup T(B)\vert{}} \in [0, 1]$$
+
+- $0$ : aucun trigramme en commun.
+- $1$ : chaînes identiques.
+- Par défaut, l'opérateur `%` retient les candidats dont la similarité est $\ge 0,3$.
