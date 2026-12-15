@@ -17,3 +17,13 @@ l'application doit permettre de chercher une personnalité du cinéma ou une oeu
 | **Levenshtein en PHP**               | Charger les noms depuis la BDD et calculer la distance d'édition côté serveur web.      | **Inexploitable** : saturation mémoire PHP et temps d'exécution de plusieurs minutes.                            |
 | **SQL `ILIKE '%...%'`**              | Recherche de sous-chaîne insensible à la casse.                                         | Ne tolère **aucune faute de frappe** et force un parcours séquentiel complet (`Seq Scan`) sans index spécialisé. |
 | **PostgreSQL `pg_trgm` + Index GIN** | Découpage en trigrammes, filtrage par index inversé GIN et tri par score de similarité. | **Solution retenue** : tolère les fautes de frappe et évite le scan complet de la table.                         |
+
+## 3. Principe algorithmique
+
+Un **trigramme** est une suite de 3 caractères consécutifs extraite d'une chaîne normalisée(pas d'accent pas de majuscule ).
+
+_Exemple pour `"chat"` :_ `{"  c", " ch", "cha", "hat", "at "}`
+
+Pour comparer une saisie utilisateur $A$ et un nom en base $B$, PostgreSQL calcule la similarité via l'**indice de Jaccard** :
+
+$$\text{similarity}(A, B) = \frac{\vert{}T(A) \cap T(B)\vert{}}{\vert{}T(A) \cup T(B)\vert{}} \in [0, 1]$$
